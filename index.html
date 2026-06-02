@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Academia Unicórnio da Matemática</title>
+  <meta
+    name="description"
+    content="Atividade interativa em português para aprender dezenas, unidades e valor posicional com o tema Academia Unicórnio."
+  />
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, var(--cp-accent-soft), var(--cp-bg) 32rem),
+        linear-gradient(135deg, var(--cp-bg), var(--cp-bg-elevated));
+      color: var(--cp-text);
+      font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.6fr);
+      gap: 24px;
+      align-items: center;
+      min-height: 360px;
+      margin: 16px 0 24px;
+      padding: 32px;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-panel-strong);
+      box-shadow: var(--cp-shadow);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto auto -72px -72px;
+      width: 184px;
+      height: 184px;
+      border: 1px solid var(--cp-border);
+      border-radius: 50%;
+      background: var(--cp-accent-soft);
+    }
+
+    .hero::after {
+      inset: -80px -56px auto auto;
+      width: 220px;
+      height: 220px;
+      background: var(--cp-highlight);
+    }
+
+    .hero-content,
+    .hero-card {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 12px;
+      padding: 6px 10px;
+      border: 1px solid var(--cp-border);
+      border-radius: 999px;
+      background: var(--cp-accent-soft);
+      color: var(--cp-accent);
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(2.35rem, 7vw, 5rem);
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin: 18px 0 0;
+      color: var(--cp-text-muted);
+      font-size: 1.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .hero-card {
+      display: grid;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-surface);
+    }
+
+    .mascot {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-surface-soft);
+      font-size: clamp(4rem, 12vw, 8rem);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid var(--cp-border);
+      border-radius: 999px;
+      background: var(--cp-surface);
+      color: var(--cp-text-muted);
+      font-weight: 700;
+    }
+
+    .button {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--cp-accent);
+      border-radius: 0.625rem;
+      background: var(--cp-accent);
+      color: var(--cp-accent-fg);
+      cursor: pointer;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      background: var(--cp-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .button.secondary {
+      border-color: var(--cp-border);
+      background: var(--cp-surface);
+      color: var(--cp-text);
+    }
+
+    .section {
+      margin: 24px 0;
+      padding: 24px;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-panel);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-header p {
+      max-width: 720px;
+      margin: 8px 0 0;
+      color: var(--cp-text-muted);
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .lesson-card,
+    .exercise-card,
+    .number-card,
+    .result-box {
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-surface);
+      box-shadow: 0 0 2px var(--cp-border), 0 1px 2px var(--cp-border);
+    }
+
+    .lesson-card {
+      padding: 18px;
+    }
+
+    .lesson-card strong {
+      display: block;
+      color: var(--cp-accent);
+      font-size: 1.8rem;
+    }
+
+    .lesson-card p {
+      margin: 8px 0 0;
+      color: var(--cp-text-muted);
+    }
+
+    .exercise-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .exercise-card {
+      padding: 18px;
+    }
+
+    .number-title {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .number-pill {
+      display: inline-grid;
+      place-items: center;
+      min-width: 76px;
+      min-height: 76px;
+      padding: 8px;
+      border: 2px solid var(--cp-accent);
+      border-radius: 16px;
+      background: var(--cp-accent-soft);
+      color: var(--cp-accent);
+      font-size: 2.2rem;
+      font-weight: 900;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--cp-text-muted);
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1px solid var(--cp-border-strong);
+      border-radius: 0.625rem;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      font-size: 1.1rem;
+    }
+
+    input:focus {
+      outline: 3px solid var(--cp-accent-soft);
+      border-color: var(--cp-accent);
+    }
+
+    .feedback {
+      min-height: 28px;
+      margin-top: 12px;
+      color: var(--cp-text-muted);
+      font-weight: 800;
+    }
+
+    .feedback.ok {
+      color: var(--cp-success);
+    }
+
+    .feedback.no {
+      color: var(--cp-danger);
+    }
+
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .number-card {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .big-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 88px;
+      border: 1px dashed var(--cp-border-strong);
+      border-radius: 16px;
+      background: var(--cp-surface-soft);
+      color: var(--cp-text);
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .choice-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .choice {
+      min-height: 40px;
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .choice[data-choice="unidade"] {
+      --tone: var(--cp-success);
+    }
+
+    .choice[data-choice="dezena"] {
+      --tone: var(--cp-warning);
+    }
+
+    .choice[data-choice="centena"] {
+      --tone: var(--cp-link);
+    }
+
+    .choice.selected {
+      border-color: var(--tone);
+      background: var(--cp-highlight);
+      color: var(--tone);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid var(--cp-border);
+      border-radius: 999px;
+      background: var(--cp-surface);
+      color: var(--cp-text-muted);
+      font-weight: 800;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--dot);
+    }
+
+    .dot.green {
+      --dot: var(--cp-success);
+    }
+
+    .dot.yellow {
+      --dot: var(--cp-warning);
+    }
+
+    .dot.blue {
+      --dot: var(--cp-link);
+    }
+
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .result-box {
+      padding: 18px;
+    }
+
+    .result-box p {
+      margin: 8px 0 0;
+      color: var(--cp-text-muted);
+    }
+
+    .stars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+      color: var(--cp-accent);
+      font-size: 1.5rem;
+    }
+
+    .footer {
+      padding: 24px 0 8px;
+      color: var(--cp-text-soft);
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .lesson-grid,
+      .numbers-grid,
+      .challenge-grid,
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+    }
+
+    @media print {
+      .hero-actions,
+      .button,
+      .choice-group {
+        display: none;
+      }
+
+      body {
+        background: var(--cp-bg);
+      }
+
+      .page {
+        max-width: none;
+      }
+
+      .section,
+      .hero {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-content">
+        <p class="eyebrow">🦄 Missão da Academia Unicórnio</p>
+        <h1 id="titulo">Treino mágico de dezenas e unidades</h1>
+        <p class="lead">
+          Uma atividade em português para crianças de 7 anos praticarem valor posicional,
+          leitura de números e comparação, com passos curtos e feedback carinhoso.
+        </p>
+        <div class="badge-row" aria-label="Conteúdos da atividade">
+          <span class="badge">✨ Dezenas</span>
+          <span class="badge">⭐ Unidades</span>
+          <span class="badge">🌈 Centenas</span>
+          <span class="badge">🏆 Maior e menor</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#treino">Começar o treino</a>
+          <button class="button secondary" type="button" id="printButton">Imprimir atividade</button>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Mascote">
+        <div class="mascot" aria-hidden="true">🦄</div>
+        <h2>Olá, atleta!</h2>
+        <p>
+          A unicórnio Luna vai ajudar você a separar cada número em casinhas:
+          centena, dezena e unidade.
+        </p>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="como-funciona">
+      <div class="section-header">
+        <div>
+          <h2 id="como-funciona">Aquecimento: o que cada casa vale?</h2>
+          <p>Leia com calma. Depois complete os treinos como se estivesse na lousa.</p>
+        </div>
+      </div>
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <strong>1 unidade</strong>
+          <p>É uma peça sozinha. Exemplo: no número 13, o último 3 vale 3.</p>
+        </article>
+        <article class="lesson-card">
+          <strong>1 dezena</strong>
+          <p>Vale 10 unidades. Exemplo: no número 38, o 3 vale 30.</p>
+        </article>
+        <article class="lesson-card">
+          <strong>1 centena</strong>
+          <p>Vale 100 unidades. Exemplo: no número 369, o 3 vale 300.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="treino" aria-labelledby="treino-titulo">
+      <div class="section-header">
+        <div>
+          <h2 id="treino-titulo">Treino 1: complete o quadro</h2>
+          <p>
+            Escreva quantas dezenas e unidades aparecem em cada número. Depois escreva
+            como se lê.
+          </p>
+        </div>
+        <button class="button secondary" type="button" id="checkPlaceValues">Conferir respostas</button>
+      </div>
+      <div class="exercise-list" id="placeValueExercises"></div>
+    </section>
+
+    <section class="section" aria-labelledby="pintura-titulo">
+      <div class="section-header">
+        <div>
+          <h2 id="pintura-titulo">Treino 2: pinte o valor do número 3</h2>
+          <p>
+            Escolha a cor certa para mostrar quanto vale o algarismo 3 em cada número.
+            No número 33, marque duas cores.
+          </p>
+        </div>
+        <button class="button secondary" type="button" id="checkColors">Conferir cores</button>
+      </div>
+      <div class="legend" aria-label="Legenda de cores">
+        <span class="legend-item"><span class="dot green"></span> Verde: 3 vale 3</span>
+        <span class="legend-item"><span class="dot yellow"></span> Amarelo: 3 vale 30</span>
+        <span class="legend-item"><span class="dot blue"></span> Azul: 3 vale 300</span>
+      </div>
+      <div class="numbers-grid" id="colorExercises"></div>
+      <p class="feedback" id="colorFeedback" aria-live="polite"></p>
+    </section>
+
+    <section class="section" aria-labelledby="desafio-titulo">
+      <div class="section-header">
+        <div>
+          <h2 id="desafio-titulo">Desafio final da Luna</h2>
+          <p>Observe os números 38, 369, 13 e 33.</p>
+        </div>
+        <button class="button secondary" type="button" id="checkChallenge">Conferir desafio</button>
+      </div>
+      <div class="challenge-grid">
+        <div class="result-box">
+          <label for="largest">Qual é o maior número?</label>
+          <input id="largest" inputmode="numeric" autocomplete="off" placeholder="Digite aqui" />
+          <p>Dica: números com centena costumam ser maiores.</p>
+        </div>
+        <div class="result-box">
+          <label for="smallest">Qual é o menor número?</label>
+          <input id="smallest" inputmode="numeric" autocomplete="off" placeholder="Digite aqui" />
+          <p>Dica: compare primeiro a dezena.</p>
+        </div>
+      </div>
+      <p class="feedback" id="challengeFeedback" aria-live="polite"></p>
+      <div class="stars" id="stars" aria-label="Estrelinhas conquistadas"></div>
+    </section>
+
+    <footer class="footer">
+      Feito para treinar matemática com carinho na Academia Unicórnio.
+    </footer>
+  </main>
+
+  <script>
+    const placeValueItems = [
+      { number: 85, tens: "8", units: "5", reading: "oitenta e cinco" },
+      { number: 12, tens: "1", units: "2", reading: "doze" },
+      { number: 67, tens: "6", units: "7", reading: "sessenta e sete" },
+      { number: 93, tens: "9", units: "3", reading: "noventa e três" }
+    ];
+
+    const colorItems = [
+      { number: 38, answer: ["dezena"], label: "o 3 vale 30" },
+      { number: 369, answer: ["centena"], label: "o 3 vale 300" },
+      { number: 13, answer: ["unidade"], label: "o 3 vale 3" },
+      { number: 33, answer: ["dezena", "unidade"], label: "um 3 vale 30 e o outro vale 3" }
+    ];
+
+    const normalize = (value) =>
+      value
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+    const placeValueRoot = document.querySelector("#placeValueExercises");
+    const colorRoot = document.querySelector("#colorExercises");
+    const starsRoot = document.querySelector("#stars");
+
+    placeValueRoot.innerHTML = placeValueItems
+      .map(
+        (item) => `
+          <article class="exercise-card" data-number="${item.number}">
+            <div class="number-title">
+              <span class="number-pill">${item.number}</span>
+              <h3>Como a Luna separa este número?</h3>
+            </div>
+            <div class="field-grid">
+              <label>
+                Dezenas
+                <input inputmode="numeric" autocomplete="off" data-field="tens" aria-label="Dezenas do número ${item.number}" />
+              </label>
+              <label>
+                Unidades
+                <input inputmode="numeric" autocomplete="off" data-field="units" aria-label="Unidades do número ${item.number}" />
+              </label>
+              <label>
+                Como se lê?
+                <input autocomplete="off" data-field="reading" aria-label="Leitura do número ${item.number}" />
+              </label>
+            </div>
+            <p class="feedback" aria-live="polite"></p>
+          </article>
+        `
+      )
+      .join("");
+
+    colorRoot.innerHTML = colorItems
+      .map(
+        (item) => `
+          <article class="number-card" data-number="${item.number}" data-answer="${item.answer}">
+            <div class="big-number">${item.number}</div>
+            <h3>Quanto vale o 3?</h3>
+            <div class="choice-group">
+              <button class="choice" type="button" data-choice="unidade">Verde: vale 3</button>
+              <button class="choice" type="button" data-choice="dezena">Amarelo: vale 30</button>
+              <button class="choice" type="button" data-choice="centena">Azul: vale 300</button>
+            </div>
+            <p class="feedback" aria-live="polite"></p>
+          </article>
+        `
+      )
+      .join("");
+
+    document.querySelector("#printButton").addEventListener("click", () => window.print());
+
+    document.querySelector("#checkPlaceValues").addEventListener("click", () => {
+      let score = 0;
+
+      document.querySelectorAll(".exercise-card").forEach((card) => {
+        const number = Number(card.dataset.number);
+        const item = placeValueItems.find((entry) => entry.number === number);
+        const tens = card.querySelector('[data-field="tens"]').value;
+        const units = card.querySelector('[data-field="units"]').value;
+        const reading = card.querySelector('[data-field="reading"]').value;
+        const feedback = card.querySelector(".feedback");
+        const ok =
+          normalize(tens) === item.tens &&
+          normalize(units) === item.units &&
+          normalize(reading) === normalize(item.reading);
+
+        feedback.className = `feedback ${ok ? "ok" : "no"}`;
+        feedback.textContent = ok
+          ? "Muito bem! A Luna deu uma estrelinha."
+          : `Quase! Resposta: ${item.tens} dezenas, ${item.units} unidades, ${item.reading}.`;
+
+        if (ok) score += 1;
+      });
+
+      updateStars(score);
+    });
+
+    colorRoot.addEventListener("click", (event) => {
+      const button = event.target.closest(".choice");
+      if (!button) return;
+
+      button.classList.toggle("selected");
+    });
+
+    document.querySelector("#checkColors").addEventListener("click", () => {
+      let score = 0;
+
+      document.querySelectorAll(".number-card").forEach((card) => {
+        const selected = Array.from(card.querySelectorAll(".choice.selected")).map(
+          (choice) => choice.dataset.choice
+        );
+        const feedback = card.querySelector(".feedback");
+        const item = colorItems.find((entry) => String(entry.number) === card.dataset.number);
+        const ok =
+          selected.length === item.answer.length &&
+          item.answer.every((answer) => selected.includes(answer));
+
+        feedback.className = `feedback ${ok ? "ok" : "no"}`;
+        feedback.textContent = ok ? "Cor escolhida com magia!" : `Observe de novo: ${item.label}.`;
+
+        if (ok) score += 1;
+      });
+
+      const colorFeedback = document.querySelector("#colorFeedback");
+      colorFeedback.className = `feedback ${score === colorItems.length ? "ok" : "no"}`;
+      colorFeedback.textContent =
+        score === colorItems.length
+          ? "Treino colorido completo! Você ganhou mais brilho de unicórnio."
+          : "Continue tentando. A posição do 3 muda o valor dele.";
+
+      updateStars(score);
+    });
+
+    document.querySelector("#checkChallenge").addEventListener("click", () => {
+      const largest = normalize(document.querySelector("#largest").value);
+      const smallest = normalize(document.querySelector("#smallest").value);
+      const okLargest = largest === "369";
+      const okSmallest = smallest === "13";
+      const feedback = document.querySelector("#challengeFeedback");
+      const score = Number(okLargest) + Number(okSmallest);
+
+      feedback.className = `feedback ${score === 2 ? "ok" : "no"}`;
+      feedback.textContent =
+        score === 2
+          ? "Parabéns! Você virou faixa arco-íris da Academia Unicórnio."
+          : "Quase lá! O maior é 369 e o menor é 13.";
+
+      updateStars(score);
+    });
+
+    function updateStars(score) {
+      const total = Math.max(1, score);
+      starsRoot.textContent = "⭐".repeat(total);
+    }
+  </script>
+</body>
+</html>
