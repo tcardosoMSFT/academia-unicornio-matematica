@@ -87,6 +87,7 @@
       font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
       line-height: 1.5;
+      text-transform: uppercase;
     }
 
     button,
@@ -617,18 +618,18 @@
     <section class="section" aria-labelledby="pintura-titulo">
       <div class="section-header">
         <div>
-          <h2 id="pintura-titulo">Treino 2: pinte o valor do número 3</h2>
+          <h2 id="pintura-titulo">Treino 2: pinte o valor do número 4</h2>
           <p>
-            Escolha a cor certa para mostrar quanto vale o algarismo 3 em cada número.
-            No número 33, marque duas cores.
+            Escolha a cor certa para mostrar quanto vale o algarismo 4 em cada número.
+            No número 44, marque duas cores.
           </p>
         </div>
         <button class="button secondary" type="button" id="checkColors">Conferir cores</button>
       </div>
       <div class="legend" aria-label="Legenda de cores">
-        <span class="legend-item"><span class="dot green"></span> Verde: 3 vale 3</span>
-        <span class="legend-item"><span class="dot yellow"></span> Amarelo: 3 vale 30</span>
-        <span class="legend-item"><span class="dot blue"></span> Azul: 3 vale 300</span>
+        <span class="legend-item"><span class="dot green"></span> Verde: 4 vale 4</span>
+        <span class="legend-item"><span class="dot yellow"></span> Amarelo: 4 vale 40</span>
+        <span class="legend-item"><span class="dot blue"></span> Azul: 4 vale 400</span>
       </div>
       <div class="numbers-grid" id="colorExercises"></div>
       <p class="feedback" id="colorFeedback" aria-live="polite"></p>
@@ -638,7 +639,7 @@
       <div class="section-header">
         <div>
           <h2 id="desafio-titulo">Desafio final da Luna</h2>
-          <p>Observe os números 38, 369, 13 e 33.</p>
+          <p>Observe os números 48, 469, 14 e 44.</p>
         </div>
         <button class="button secondary" type="button" id="checkChallenge">Conferir desafio</button>
       </div>
@@ -672,10 +673,10 @@
     ];
 
     const colorItems = [
-      { number: 38, answer: ["dezena"], label: "o 3 vale 30" },
-      { number: 369, answer: ["centena"], label: "o 3 vale 300" },
-      { number: 13, answer: ["unidade"], label: "o 3 vale 3" },
-      { number: 33, answer: ["dezena", "unidade"], label: "um 3 vale 30 e o outro vale 3" }
+      { number: 48, answer: ["dezena"], label: "o 4 vale 40" },
+      { number: 469, answer: ["centena"], label: "o 4 vale 400" },
+      { number: 14, answer: ["unidade"], label: "o 4 vale 4" },
+      { number: 44, answer: ["dezena", "unidade"], label: "um 4 vale 40 e o outro vale 4" }
     ];
 
     const normalize = (value) =>
@@ -722,11 +723,11 @@
         (item) => `
           <article class="number-card" data-number="${item.number}" data-answer="${item.answer}">
             <div class="big-number">${item.number}</div>
-            <h3>Quanto vale o 3?</h3>
+            <h3>Quanto vale o 4?</h3>
             <div class="choice-group">
-              <button class="choice" type="button" data-choice="unidade">Verde: vale 3</button>
-              <button class="choice" type="button" data-choice="dezena">Amarelo: vale 30</button>
-              <button class="choice" type="button" data-choice="centena">Azul: vale 300</button>
+              <button class="choice" type="button" data-choice="unidade">Verde: vale 4</button>
+              <button class="choice" type="button" data-choice="dezena">Amarelo: vale 40</button>
+              <button class="choice" type="button" data-choice="centena">Azul: vale 400</button>
             </div>
             <p class="feedback" aria-live="polite"></p>
           </article>
@@ -801,8 +802,8 @@
     document.querySelector("#checkChallenge").addEventListener("click", () => {
       const largest = normalize(document.querySelector("#largest").value);
       const smallest = normalize(document.querySelector("#smallest").value);
-      const okLargest = largest === "369";
-      const okSmallest = smallest === "13";
+      const okLargest = largest === "469";
+      const okSmallest = smallest === "14";
       const feedback = document.querySelector("#challengeFeedback");
       const score = Number(okLargest) + Number(okSmallest);
 
@@ -810,7 +811,7 @@
       feedback.textContent =
         score === 2
           ? "Parabéns! Você virou faixa arco-íris da Academia Unicórnio."
-          : "Quase lá! O maior é 369 e o menor é 13.";
+          : "Quase lá! O maior é 469 e o menor é 14.";
 
       updateStars(score);
     });

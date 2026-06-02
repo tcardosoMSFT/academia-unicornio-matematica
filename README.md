@@ -5,7 +5,7 @@ Página estática em português, feita para uma criança de 7 anos praticar deze
 ## Atividades
 
 - Completar dezenas, unidades e leitura dos números 85, 12, 67 e 93.
-- Identificar o valor do algarismo 3 nos números 38, 369, 13 e 33.
+- Identificar o valor do algarismo 4 nos números 48, 469, 14 e 44.
 - Comparar maior e menor número.
 
 ## Publicação
